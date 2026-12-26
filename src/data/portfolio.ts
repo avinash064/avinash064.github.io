@@ -1,5 +1,5 @@
 /**
- * Central portfolio data — written from Avinash's resume (Nov 2026) and technical portfolio.
+ * Central portfolio data — updated December 2026 from Avinash's resume and technical portfolio.
  * Every fact on the site comes from this file. Update it here and the whole site follows.
  */
 
@@ -12,10 +12,10 @@ export const profile = {
   seriesTag: 'THE SERIES',
   /** Fictional studio card shown at the very start of the opening sequence. */
   originalLabel: 'A KASHYAP ORIGINAL',
-  role: 'Research Engineer',
-  tagline: ['Research Engineer', 'Computer Vision', 'Physical AI', 'ML Systems'],
+  role: 'Applied AI & ML Systems Engineer',
+  tagline: ['Applied AI Engineering', 'Computer Vision', 'ML Systems', 'Scientific AI'],
   intro:
-    'I build perception systems end to end, from training the model to the GPU runtime that serves it. My work spans robust visual change reasoning, geometric and temporal perception, reproducible evaluation and multi-camera inference infrastructure.',
+    'I build AI systems from research and model development through evaluation, deployment and runtime optimization. My work spans production industrial perception, CPU/GPU multi-stream inference, reusable AI engineering platforms and evidence-grounded scientific AI. I prioritize measurable performance, reliability and reproducible experiments.',
   location: 'Noida, India',
   email: 'avinashkumarkashyap594@gmail.com',
   links: {
@@ -37,14 +37,16 @@ export const profile = {
     'Efficient multi-task systems',
     'ML infrastructure',
     'Robot perception',
+    'Scientific AI & retrieval',
+    'Resource-aware inference',
   ],
 };
 
 /** Short facts used by the hero, About and resume sections. */
 export const highlights = {
   degree: 'B.S. Data Science & Engineering',
-  primaryStack: 'PyTorch · TensorRT · DeepStream',
-  focus: 'Computer Vision · Physical AI · ML Systems',
+  primaryStack: 'Python · PyTorch · ONNX Runtime · TensorRT',
+  focus: 'Applied AI · ML Systems · Evaluation',
 };
 
 export const education = [
@@ -68,26 +70,30 @@ export const experience = [
       'Designed multi-witness reasoning for robust physical change detection: local feature correspondence, SE(2)/Sim(2) motion, structural/Retinex evidence, robust calibration and context-conditioned normal references.',
       'Built Vision Inference Studio, a CV experimentation platform with typed workflow DAGs, heterogeneous model adapters, immutable benchmarks and packaged Linux and macOS releases.',
       'Built a Universal NVIDIA Inference Runtime for DeepStream/TensorRT reaching 115 FPS across four live streams with nvinfer p95 5.7 ms on an RTX 4050.',
-      'Developed a memory-aware RF-DETR segmentation training system for 121,895 images and 1.5M annotations, cutting peak RAM from ~12 GB to 2.4 GB.',
+      'Designed and benchmarked camera-aware CPU scheduling for integrated PPE and suspected-incapacitation detection. Dynamic INT8 increased analysed throughput by 33% and reduced CPU-seconds/frame by 25% over FP32 in an eight-vCPU four-camera run; accuracy qualification remains explicit.',
+      'Developed GA-HID using geometry, temporal motion and pose-independent evidence; implemented selective verification, per-camera tracking and event deduplication.',
+      'Recognised as Star Performer of the Quarter (2026).',
     ],
   },
   {
     company: 'Wastefull Insights',
-    role: 'ML/CV Engineer',
+    role: 'Senior Computer Vision Engineer',
     place: 'Vadodara, India',
     period: 'Dec 2025 – May 2026',
     points: [
       'Developed real-time multi-class waste detection and segmentation pipelines with YOLO-based models, including fine-tuning on industrial datasets and systematic evaluation.',
-      'Built automated annotation workflows and optimized deployment inference with ONNX and TensorRT.',
+      'Originated and used chunkwise training and automated annotation workflows; subsequently extended them into reusable data and training systems.',
+      'Built SKU component defect-detection workflows and optimized inference deployment using ONNX and TensorRT.',
     ],
   },
   {
-    company: 'Vinfotech',
-    role: 'ML/CV Engineer (R&D)',
+    company: 'Viscus Infotech',
+    role: 'ML Engineer (R&D)',
     place: 'Indore, India',
-    period: 'Jul 2025 – Nov 2025',
+    period: 'Jul 2024 – Nov 2025',
     points: [
-      'Built a production-grade CCTV face-recognition pipeline using graph-based clustering and learned projector networks to improve embedding discrimination.',
+      'Built CCTV face-recognition pipelines using graph-based embedding clustering and learned projector networks.',
+      'Explored ant-colony-inspired identity reasoning, treating reference embedding clusters as identity homes and query embeddings as visitors, to address appearance drift such as facial hair changes.',
       'Developed and optimized YOLO- and diffusion-based CV pipelines with a focus on inference efficiency and deployment reliability.',
     ],
   },
@@ -113,6 +119,66 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'cpu-multistream',
+    title: 'CPU Multi-Stream Inference',
+    year: '2026',
+    genre: 'ML Systems • CPU • Measured benchmarks',
+    logline: 'Camera-aware scheduling and quantized inference for resource-constrained industrial video analytics.',
+    stack: ['Python', 'ONNX Runtime', 'FFmpeg', 'GStreamer', 'INT8', 'GCP'],
+    build: [
+      'CMS and DCF combine HLS pacing, bounded per-camera buffers, starvation rescue, shared inference, result demultiplexing and independent tracking. DCF-V2 reduced peak memory from 4.00 to 3.24 GB in a 15-stream simulated workload on eight vCPUs (600 seconds); aggregate throughput was 9.38 vs 9.47 FPS.',
+      'In a four-camera live benchmark on eight vCPUs, dynamic INT8 backbone inference increased analysed throughput from 8.37 to 11.12 FPS and reduced CPU-seconds/frame from 0.895 to 0.675. Labelled PPE AP50 met a two-point tolerance; frame-by-frame FP32 agreement did not pass. Deployment qualification is ongoing.',
+      'A separate 30-stream simulated capacity run reached 20.71 aggregate FPS on 16 vCPUs. Scaling to 300 cameras is an engineering target, not a validated deployment.',
+    ],
+    features: ['Per-camera service fairness and freshness', 'Dynamic INT8 backbone, FP32 heads', 'Controlled CPU and latency profiling', 'Selective pose and verification scheduling', 'Accuracy and stability gates'],
+    metrics: [
+      { value: '+33%', label: 'live four-camera throughput vs FP32' },
+      { value: '−25%', label: 'CPU-seconds per analysed frame' },
+      { value: '−19%', label: 'DCF-V2 peak RAM vs CMS' },
+      { value: '30', label: 'simulated streams tested on 16 vCPUs' },
+    ],
+    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
+    motif: 'tenants',
+  },
+  {
+    id: 'ris-research-assistant',
+    title: 'Research Intelligence System',
+    year: '2026',
+    genre: 'Applied AI • Retrieval • Scientific evidence',
+    logline: 'Self-hosted scientific research assistant with source-linked evidence, structured extraction and model routing.',
+    stack: ['Python', 'PostgreSQL', 'pgvector', 'Qwen', 'MLX', 'RAG'],
+    build: [
+      'Designed paper ingestion, canonical evidence contracts, versioned structured extraction, hybrid retrieval and content-addressed artifact reuse. Local, cloud and deterministic provider paths isolate model availability from stored research artifacts.',
+      'Implemented revision-aware reuse, source checks, regression evaluation and human review. A limited local Qwen 4B MLX test reported approximately 52 decode tokens/s and 4.64 GiB peak memory; scientific qualification and graph retrieval remain under evaluation.',
+    ],
+    features: ['Source-linked scientific claims', 'Canonical evidence and schema validation', 'Hybrid retrieval and versioned indexes', 'Local reasoning and fallback providers', 'Hash-based reuse of research artifacts'],
+    metrics: [
+      { value: '~52', label: 'decode tokens/s, limited local Qwen test' },
+      { value: '4.64 GiB', label: 'peak memory in the same test' },
+    ],
+    palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
+    motif: 'flow',
+  },
+  {
+    id: 'industrial-safety',
+    title: 'GA-HID & PPE Safety Analytics',
+    year: '2026',
+    genre: 'Applied research • Industrial vision • Evaluation',
+    logline: 'Multi-witness posture and PPE evidence, selective verification and camera-level incident persistence.',
+    stack: ['RF-DETR', 'RTMPose', 'OpenCV', 'ONNX Runtime', 'Python'],
+    build: [
+      'Designed geometry-aware posture reasoning combining calibrated scene references, temporal motion, horizontal body evidence and pose-independent fallbacks. Detects suspected incapacitation rather than diagnosing unconsciousness.',
+      'Built PPE routing with selective verification and event deduplication; implemented five pose-scheduler ablation arms (inline, selective, FIFO, priority-tiered and allocator-assisted). Keypoints matched inline on tested frames; performance qualification remains ongoing.',
+    ],
+    features: ['Independent pose and geometry pathways', 'Per-camera temporal evidence and tracking', 'Selective PPE verification', 'Bounded risk-priority queues', 'Explicit evaluation and deployment gates'],
+    metrics: [
+      { value: '5', label: 'pose scheduler experiment arms' },
+      { value: '43', label: 'unit, concurrency and metric tests passed' },
+    ],
+    palette: { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' },
+    motif: 'shield',
+  },
+  {
     id: 'vision-inference-studio',
     title: 'Vision Inference Studio',
     year: '2026',
@@ -128,12 +194,12 @@ export const projects: Project[] = [
       'Auto-annotation with canonical, COCO and YOLO export plus checksums',
       'Provider-neutral Local / GCS / S3 storage',
       'DeepStream export checked against the source model',
+      'NVIDIA TAO integration documented for 17 model families',
       'Versioned installers for Linux and Apple Silicon macOS',
     ],
     metrics: [
-      { value: '0.7.11', label: 'public Linux release' },
-      { value: '355', label: 'backend tests passing' },
-      { value: '8+', label: 'model families supported' },
+      { value: '0.7.12', label: 'Linux release with TAO integration' },
+      { value: '17', label: 'TAO model families documented' },
       { value: '2', label: 'platforms shipped' },
     ],
     github: 'https://github.com/avinash064/vision-inference-studio-releases',
@@ -194,13 +260,13 @@ export const projects: Project[] = [
   },
   {
     id: 'rf-detr-training',
-    title: 'Memory-Aware RF-DETR Training',
+    title: 'Chunkwise Training',
     year: '2026',
     genre: 'Training Systems • Transformers',
     logline: 'Training a segmentation transformer on a 5 GB COCO corpus without running out of host memory.',
     stack: ['PyTorch', 'RF-DETR', 'COCO', 'Python'],
     build: [
-      'A cooperative streaming, chunked annotation pipeline limits host memory and coordinates data loading with VRAM-aware batching.',
+      'Originated at Wastefull Insights and extended to RF-DETR: asynchronous chunked annotation loading, RAM-aware scheduling and VRAM-aware micro-batching. Training equivalence benchmarking remains open.',
       'Root-caused a silent DETR criterion bug: a missing group_detr=13 in SetCriterion made 1,300 queries match as one group. Eleven failure modes are documented in a technical manuscript.',
     ],
     features: [
@@ -212,7 +278,6 @@ export const projects: Project[] = [
     metrics: [
       { value: '121,895', label: 'images' },
       { value: '1.51M', label: 'annotations' },
-      { value: '12 → 2.4 GB', label: 'peak host RAM' },
       { value: '11', label: 'failure modes documented' },
     ],
     palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
@@ -227,7 +292,7 @@ export const projects: Project[] = [
     stack: ['PyTorch', 'ResNet-18', 'GRU'],
     build: [
       'EWOD blood droplets deform as they move, so a bounding box is not enough. ResNet-18 features feed centroid and 64-vertex polygon regression branches, with GRU temporal smoothing and composite contour losses.',
-      'Enables morphodynamic measurements such as centroid velocity, vertex motion, area and eccentricity. First-author manuscript submitted to IEEE Sensors Journal (Nov 2026).',
+      'Enables morphodynamic measurements such as centroid velocity, vertex motion, area and eccentricity. Research manuscript based on droplet tracking; publication status is not claimed.',
     ],
     features: [
       '64-vertex polygon contour regression',
@@ -244,6 +309,34 @@ export const projects: Project[] = [
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'flow',
   },
+  {
+    id: 'foundation-adapters',
+    title: 'Foundation Model Adapters',
+    year: '2026',
+    genre: 'Applied research • Efficient training',
+    logline: 'Parameter-efficient vision model adaptation on resource-constrained hardware.',
+    stack: ['PyTorch', 'SAM', 'Grounding DINO', 'MPS', 'BMD-45'],
+    build: ['Ported SAM-family adapter training to Apple Silicon MPS and trained on BMD-45. Built a Grounding DINO adapter and completed a training run on BMD-45.',
+      'A joint Grounding DINO adapter variant updates 130,024 parameters (0.0755%); controlled held-out performance improvement remains to be established.'],
+    features: ['Apple Silicon adaptation', 'Parameter-efficient fine-tuning', 'BMD-45 dataset training', 'Evaluation-first research'],
+    metrics: [{ value: '0.0755%', label: 'trainable parameters, joint Grounding DINO variant' }],
+    palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' },
+    motif: 'flow',
+  },
+  {
+    id: 'qa-bm-pre',
+    title: 'QA-BM-PRE',
+    year: '2026',
+    genre: 'Applied research • Adaptive preprocessing',
+    logline: 'Quality-aware Bayesian preprocessing with uncertainty estimates and out-of-distribution checks.',
+    stack: ['Python', 'NGBoost', 'Thompson sampling', 'OCR'],
+    build: ['Designed a 27-dimensional image-quality state and Bayesian macro-selection strategy, combining uncertainty-aware prediction and Thompson sampling.',
+      'Controlled OCR benefit is not yet established; this is an experimental research system.'],
+    features: ['Image quality representation', 'Bayesian macro selection', 'OOD checks', 'Controlled evaluation'],
+    metrics: [{ value: '27', label: 'image-quality state dimensions' }],
+    palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
+    motif: 'flow',
+  },
 ];
 
 export type Achievement = {
@@ -257,6 +350,13 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
+    id: 'star-performer',
+    title: 'Star Performer of the Quarter',
+    org: 'Bidaal Technology',
+    detail: 'Quarterly recognition in 2026.',
+    laurel: 'Recognition',
+  },
+  {
     id: 'public-release',
     title: 'Shipped Public Software',
     org: 'Vision Inference Studio',
@@ -265,17 +365,17 @@ export const achievements: Achievement[] = [
     link: 'https://github.com/avinash064/vision-inference-studio-releases',
   },
   {
-    id: 'first-author',
-    title: 'First-Author Manuscript',
-    org: 'IEEE Sensors Journal',
-    detail: 'TeSPoR, deformable droplet tracking, submitted November 2026.',
+    id: 'droplet-manuscript',
+    title: 'Droplet Tracking Manuscript',
+    org: 'IISER Bhopal thesis research',
+    detail: 'Polygon-based temporal tracking of deformable EWOD blood droplets; reported mIoU 0.82 and Dice 0.87.',
     laurel: 'Research',
   },
   {
-    id: 'ram',
-    title: '5× Less Memory',
-    org: 'RF-DETR training',
-    detail: 'Peak host RAM cut from an estimated ~12 GB out-of-memory path to 2.4 GB.',
+    id: 'cpu-optimization',
+    title: '33% Higher CPU Throughput',
+    org: 'CPU multi-stream benchmark',
+    detail: 'Four live streams on eight vCPUs: dynamic INT8 vs FP32. CPU-seconds/frame reduced 25%; frame-level agreement not qualified.',
     laurel: 'Systems',
   },
   {
@@ -338,9 +438,12 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'systems',
     title: 'ML Systems',
-    subtitle: 'From GPU to product',
+    subtitle: 'CPU, GPU and deployment',
     skills: [
       { name: 'DeepStream', mono: 'Ds' },
+      { name: 'INT8 quantization', mono: 'Q8' },
+      { name: 'CPU scheduling', mono: 'Cs' },
+      { name: 'NVIDIA TAO', mono: 'Ta' },
       { name: 'TensorRT', mono: 'Trt' },
       { name: 'GStreamer', mono: 'Gs' },
       { name: 'ONNX Runtime', mono: 'Ox' },
@@ -359,6 +462,9 @@ export const skillCategories: SkillCategory[] = [
       { name: 'WebSockets', mono: 'Ws' },
       { name: 'MongoDB', mono: 'Mg' },
       { name: 'FAISS', mono: 'Fs' },
+      { name: 'PostgreSQL / pgvector', mono: 'Pg' },
+      { name: 'RAG & evidence evaluation', mono: 'Rg' },
+      { name: 'Local LLM inference / MLX', mono: 'Mx' },
     ],
   },
   {
@@ -379,15 +485,15 @@ export const skillCategories: SkillCategory[] = [
  * where the skill appears in the projects and experience.
  */
 export const skillEvidence: Record<string, string[]> = {
-  'RF-DETR': ['Physical-AI Camera Monitoring', 'Memory-Aware RF-DETR Training', 'Vision Inference Studio'],
+  'RF-DETR': ['Physical-AI Camera Monitoring', 'Chunkwise Training', 'Vision Inference Studio'],
   'RT-DETR': ['Physical-AI Camera Monitoring', 'Vision Inference Studio'],
-  YOLO: ['Wastefull Insights', 'Vinfotech', 'Vision Inference Studio'],
+  YOLO: ['Wastefull Insights', 'Viscus Infotech', 'Vision Inference Studio'],
   DINOv3: ['Vision Inference Studio', 'Representation research'],
   'SAM-family': ['Vision Inference Studio', 'SAM adapter on Apple Silicon'],
   Tracking: ['TeSPoR', 'Physical-AI Camera Monitoring'],
   'Change detection': ['Physical-AI Camera Monitoring'],
   'Geometric correspondence': ['Physical-AI Camera Monitoring'],
-  PyTorch: ['TeSPoR', 'Memory-Aware RF-DETR Training'],
+  PyTorch: ['TeSPoR', 'Chunkwise Training'],
   Calibration: ['Physical-AI Camera Monitoring'],
   'Robust statistics': ['Physical-AI Camera Monitoring'],
   DeepStream: ['Universal NVIDIA Inference Runtime'],
@@ -395,11 +501,17 @@ export const skillEvidence: Record<string, string[]> = {
   GStreamer: ['Universal NVIDIA Inference Runtime'],
   'ONNX Runtime': ['Vision Inference Studio', 'Wastefull Insights'],
   FastAPI: ['Vision Inference Studio'],
-  'GPU/RAM profiling': ['Memory-Aware RF-DETR Training'],
+  'GPU/RAM profiling': ['Chunkwise Training'],
   'React / TypeScript': ['Vision Inference Studio'],
   Electron: ['Vision Inference Studio'],
   Python: ['Every project'],
   'C++': ['Universal NVIDIA Inference Runtime'],
+  'INT8 quantization': ['CPU Multi-Stream Inference'],
+  'CPU scheduling': ['CPU Multi-Stream Inference', 'GA-HID & PPE Safety Analytics'],
+  'NVIDIA TAO': ['Vision Inference Studio'],
+  'PostgreSQL / pgvector': ['Research Intelligence System'],
+  'RAG & evidence evaluation': ['Research Intelligence System'],
+  'Local LLM inference / MLX': ['Research Intelligence System'],
 };
 
 export type Episode = {
@@ -469,21 +581,21 @@ export const seasons: Season[] = [
   {
     number: 2,
     title: 'Into Industry',
-    period: '2025 – 2026',
+    period: '2024 – 2026',
     synopsis: 'Applied computer vision in production: face recognition, then industrial waste detection.',
     episodes: [
       {
         code: 'S02 E01',
         title: 'The Recognizer',
-        description: 'Vinfotech R&D: a production CCTV face-recognition pipeline with graph-based clustering and learned projectors.',
+        description: 'Viscus Infotech R&D: CCTV face recognition, graph-based embedding clustering, learned projectors and ant-colony-inspired identity reasoning.',
         tags: ['Face recognition', 'YOLO', 'Diffusion'],
-        runtime: 'Jul – Nov 2025',
+        runtime: 'Jul 2024 – Nov 2025',
         palette: amber,
       },
       {
         code: 'S02 E02',
         title: 'The Deployer',
-        description: 'Wastefull Insights: real-time waste detection and segmentation, auto-annotation and ONNX/TensorRT deployment.',
+        description: 'Wastefull Insights: senior computer vision engineering, real-time waste detection, SKU defect detection, initial chunkwise training, auto-annotation and ONNX/TensorRT deployment.',
         tags: ['YOLO', 'TensorRT', 'ONNX'],
         runtime: 'Dec 2025 – May 2026',
         palette: jade,
@@ -492,7 +604,7 @@ export const seasons: Season[] = [
   },
   {
     number: 3,
-    title: 'Physical AI',
+    title: 'Applied AI Systems',
     period: '2026 – Present',
     synopsis: 'At Bidaal Technology: perception systems, inference infrastructure and the tools to build them.',
     episodes: [
@@ -522,9 +634,25 @@ export const seasons: Season[] = [
       },
       {
         code: 'S03 E04',
+        title: 'CPU at Scale',
+        description: 'Camera-aware scheduling and quantization, measured with accuracy, fairness, throughput and resource gates.',
+        tags: ['ONNX Runtime', 'INT8', 'Scheduling'],
+        runtime: 'Dec 2026',
+        palette: ocean,
+      },
+      {
+        code: 'S03 E05',
+        title: 'Scientific AI',
+        description: 'RIS: source-linked paper evidence, retrieval, structured extraction and local reasoning.',
+        tags: ['RAG', 'PostgreSQL', 'LLM'],
+        runtime: '2026',
+        palette: violet,
+      },
+      {
+        code: 'S03 E06',
         title: 'The Paper',
-        description: 'TeSPoR submitted to IEEE Sensors Journal as first author.',
-        tags: ['Research', 'IEEE'],
+        description: 'Droplet-tracking manuscript based on thesis research; reported contour and tracking metrics.',
+        tags: ['Research', 'Tracking'],
         runtime: 'Nov 2026',
         palette: violet,
       },
@@ -534,12 +662,12 @@ export const seasons: Season[] = [
     number: 4,
     title: "What's Next",
     period: 'Now streaming',
-    synopsis: 'Research engineer and senior ML roles in robust perception, Physical AI and ML systems.',
+    synopsis: 'Applied AI engineering, research engineering and ML systems roles with end-to-end technical ownership.',
     episodes: [
       {
         code: 'S04 E01',
         title: 'The Next Chapter',
-        description: 'Robust perception, geometric and temporal vision, representation learning and robot perception.',
+        description: 'Reliable AI deployment, model evaluation, efficient serving and scientific reasoning.',
         tags: ['Research Engineer', 'Physical AI', 'ML Systems'],
         runtime: 'In production',
         palette: amber,
@@ -551,14 +679,14 @@ export const seasons: Season[] = [
 export type TopPick = { label: string; title: string; detail: string; palette: Palette };
 
 export const topPicks: TopPick[] = [
-  { label: 'Public release', title: 'Vision Studio', detail: 'Linux 0.7.11 • macOS 0.7.10', palette: ocean },
+  { label: 'Public release', title: 'Vision Studio', detail: 'Linux v0.7.12 • NVIDIA TAO', palette: ocean },
   { label: 'Real-time', title: '115 FPS', detail: '4 live streams • p95 5.7 ms', palette: jade },
-  { label: 'Memory win', title: '12 → 2.4 GB', detail: 'RF-DETR training host RAM', palette: amber },
-  { label: 'Research', title: 'TeSPoR', detail: 'First author • IEEE Sensors Journal', palette: violet },
+  { label: 'CPU efficiency', title: '+33%', detail: 'Four-camera INT8 throughput vs FP32', palette: amber },
+  { label: 'Research', title: 'TeSPoR', detail: 'Droplet-tracking manuscript', palette: violet },
   { label: 'Scale', title: '1.51M', detail: 'annotations in one training corpus', palette: crimson },
   { label: 'Efficiency', title: 'One Forward', detail: 'Shared RF-DETR pass, many consumers', palette: ocean },
   { label: 'Debugging', title: 'group_detr=13', detail: 'A silent DETR matching bug, found and fixed', palette: amber },
-  { label: 'Tests', title: '355 passing', detail: 'Vision Studio backend', palette: jade },
+  { label: 'Memory efficiency', title: '−19%', detail: 'DCF-V2 vs CMS peak RAM', palette: jade },
   { label: 'Labs', title: '3 Internships', detail: 'IISER Bhopal', palette: crimson },
   { label: 'Next', title: 'Physical AI', detail: 'Robust perception & ML systems', palette: violet },
 ];
@@ -582,22 +710,22 @@ export const introSlides: IntroSlide[] = [
   {
     kicker: 'Experience',
     title: 'Three Studios',
-    lines: ['Bidaal Technology · May 2026 – Present', 'Wastefull Insights · Dec 2025 – May 2026', 'Vinfotech · Jul 2025 – Nov 2025'],
+    lines: ['Bidaal Technology · May 2026 – Present', 'Wastefull Insights · Dec 2025 – May 2026', 'Viscus Infotech · Jul 2024 – Nov 2025'],
   },
   {
     kicker: 'Projects',
     title: `${projects.length} Originals`,
-    lines: ['Vision Inference Studio — public desktop release', 'NVIDIA Runtime — 115 FPS on four live streams', 'RF-DETR training — 12 GB → 2.4 GB RAM'],
+    lines: ['Vision Inference Studio — public desktop release', 'NVIDIA Runtime — 115 FPS on four live streams', 'CPU inference — +33% throughput vs FP32'],
   },
   {
     kicker: 'Research',
     title: 'TeSPoR',
-    lines: ['First-author manuscript, IEEE Sensors Journal', 'mAP50 98.3% · mIoU 0.82 · Dice 0.87'],
+    lines: ['Droplet-tracking research manuscript', 'mAP50 98.3% · mIoU 0.82 · Dice 0.87'],
   },
   {
     kicker: 'Current mission',
     title: 'Now building',
-    lines: ['Robust perception · Physical AI · ML systems'],
+    lines: ['Production AI · Evaluation · Efficient serving'],
   },
 ];
 
@@ -650,3 +778,4 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   moments: { nav: 'Moments', card: 'Highlights', meta: `${achievements.length} Moments • ${certifications.length} Credentials`, palette: crimson },
   story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet },
 };
+

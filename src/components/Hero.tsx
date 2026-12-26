@@ -37,14 +37,14 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   const meta = [
-    '2025 – Present',
-    'Computer Vision · Physical AI',
+    '2024 – Present',
+    'Applied AI · ML Systems',
     `${projects.length} Originals`,
     `${experience.length} Studios`,
   ];
 
   const floating = [
-    { text: '115 FPS', sub: '4 live streams · RTX 4050', pos: 'left-[2%] top-[30%]', depth: 1 },
+    { text: '+33%', sub: '4-camera CPU throughput vs FP32', pos: 'left-[2%] top-[30%]', depth: 1 },
     { text: `${achievements[0].title}`, sub: achievements[0].org, pos: 'right-[0%] top-[18%]', depth: -1 },
     { text: highlights.primaryStack, sub: 'Primary stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
   ];
@@ -207,3 +207,4 @@ function FloatChip({ text, sub, pos, depth, index, mx, my }: { text: string; sub
     </motion.div>
   );
 }
+

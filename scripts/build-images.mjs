@@ -14,7 +14,7 @@ const alpha = await sharp('pic.png')
   .ensureAlpha()
   .extractChannel('alpha')
   .resize(width, height, { kernel: 'lanczos3' })
-  .blur(0.8)
+  .blur(0.5)
   .raw()
   .toBuffer();
 
@@ -47,7 +47,7 @@ await sharp({ create: { width: 1200, height: 630, channels: 4, background: '#070
       input: Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
         <text x="72" y="300" font-family="Impact, 'Arial Narrow', sans-serif" font-size="128" fill="#f4f1ec" letter-spacing="4">AVINASH</text>
         <text x="78" y="352" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="26" fill="#ff3d5a" letter-spacing="16">THE SERIES</text>
-        <text x="78" y="420" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="18" fill="#a7a6ad" letter-spacing="5">RESEARCH ENGINEER • COMPUTER VISION • ML SYSTEMS</text>
+        <text x="78" y="420" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="17" fill="#a7a6ad" letter-spacing="3.5">APPLIED AI • ML SYSTEMS • COMPUTER VISION</text>
       </svg>`),
     },
   ])

@@ -23,7 +23,7 @@ function Intro() {
       </p>
       <RevealText as="h2" text="ORIGINALS" className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
       <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">
-        {projects.length} productions, from a public desktop app and a GPU runtime to production Physical AI and a research paper. Open any title for the full story.
+        {projects.length} projects spanning production vision, CPU/GPU serving, reusable AI platforms and applied research. Open any title for architecture, evidence and evaluation status.
       </p>
       <p className="mt-6 hidden text-xs tracking-[0.24em] text-smoke lg:block">SCROLL TO BROWSE →</p>
     </div>
@@ -117,3 +117,4 @@ function RailOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
     </div>
   );
 }
+

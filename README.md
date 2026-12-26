@@ -1,6 +1,6 @@
 # AVINASH — THE SERIES
 
-A cinematic, streaming-inspired portfolio for **Avinash Kashyap**: Research Engineer in computer vision, Physical AI and ML systems.
+A cinematic, streaming-inspired portfolio for **Avinash Kashyap**: Applied AI and ML Systems Engineer working on production computer vision, efficient inference, and scientific AI.
 Every section is an episode, every project is an Original, and the whole site plays like a series.
 
 > A personal portfolio with a fictional streaming-platform look. It is not affiliated with Netflix or any other streaming service and uses none of their logos.
@@ -99,3 +99,4 @@ scripts/build-images.mjs   ← portrait/share-image pipeline (sharp)
 ## Credits
 
 Layout and components adapted from [Sushmita Dasari's Portfolio_series](https://github.com/Sushmitadasari/Portfolio_series).
+

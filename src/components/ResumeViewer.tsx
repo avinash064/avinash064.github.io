@@ -20,7 +20,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         </motion.div>
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
+          <p className="font-serif text-3xl italic leading-tight text-bone">Two-page professional resume.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
             Experience, research, projects and skills — view it here or take a copy with you.
           </p>
@@ -50,7 +50,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
             {[
               { v: String(experience.length), k: 'Roles' },
               { v: String(projects.length), k: 'Originals' },
-              { v: '1', k: 'Paper' },
+              { v: '1', k: 'Manuscript' },
             ].map((s) => (
               <div key={s.k} className="bg-ink-2 px-2 py-4">
                 <dd className="font-display text-3xl leading-none text-bone">{s.v}</dd>
@@ -69,7 +69,7 @@ function CollapsibleSheet() {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
-      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-[4000px]' : 'max-h-[560px]'}`}>
+      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-none' : 'max-h-[560px]'}`}>
         <ResumeSheet />
       </div>
       {!open && (
@@ -129,7 +129,7 @@ export function ResumeSheet() {
 
           <H>Work Experience</H>
           {experience.map((x) => (
-            <div key={x.company}>
+            <div key={x.company} className="mb-5">
               <div className="flex flex-wrap justify-between gap-x-3">
                 <p className="text-sm font-semibold text-bone">
                   {x.company} — {x.role}
@@ -193,3 +193,4 @@ export function ResumeSheet() {
     </article>
   );
 }
+
