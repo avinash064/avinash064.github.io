@@ -37,7 +37,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   const meta = [
-    '2024 – Present',
+    '2025 – Present',
     'Applied AI · ML Systems',
     `${projects.length} Originals`,
     `${experience.length} Studios`,

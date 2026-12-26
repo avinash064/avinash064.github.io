@@ -90,7 +90,7 @@ export const experience = [
     company: 'Viscus Infotech',
     role: 'ML Engineer (R&D)',
     place: 'Indore, India',
-    period: 'Jul 2024 – Nov 2025',
+    period: 'Jul 2025 – Nov 2025',
     points: [
       'Built CCTV face-recognition pipelines using graph-based embedding clustering and learned projector networks.',
       'Explored ant-colony-inspired identity reasoning, treating reference embedding clusters as identity homes and query embeddings as visitors, to address appearance drift such as facial hair changes.',
@@ -581,7 +581,7 @@ export const seasons: Season[] = [
   {
     number: 2,
     title: 'Into Industry',
-    period: '2024 – 2026',
+    period: '2025 – 2026',
     synopsis: 'Applied computer vision in production: face recognition, then industrial waste detection.',
     episodes: [
       {
@@ -589,7 +589,7 @@ export const seasons: Season[] = [
         title: 'The Recognizer',
         description: 'Viscus Infotech R&D: CCTV face recognition, graph-based embedding clustering, learned projectors and ant-colony-inspired identity reasoning.',
         tags: ['Face recognition', 'YOLO', 'Diffusion'],
-        runtime: 'Jul 2024 – Nov 2025',
+        runtime: 'Jul 2025 – Nov 2025',
         palette: amber,
       },
       {
@@ -710,7 +710,7 @@ export const introSlides: IntroSlide[] = [
   {
     kicker: 'Experience',
     title: 'Three Studios',
-    lines: ['Bidaal Technology · May 2026 – Present', 'Wastefull Insights · Dec 2025 – May 2026', 'Viscus Infotech · Jul 2024 – Nov 2025'],
+    lines: ['Bidaal Technology · May 2026 – Present', 'Wastefull Insights · Dec 2025 – May 2026', 'Viscus Infotech · Jul 2025 – Nov 2025'],
   },
   {
     kicker: 'Projects',
